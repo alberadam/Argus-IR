@@ -21,6 +21,8 @@
 ### 1. 环境要求
 - Windows 10 / Windows Server 2012 及以上
 - PowerShell 5.1 及以上
+- yary64.exe程序需要放在Rules/yara下
+>yara引擎下载地址:https://github.com/VirusTotal/yara/releases
 - **必须以管理员权限运行**
 
 ### 2. 执行扫描
