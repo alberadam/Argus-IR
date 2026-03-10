@@ -1,0 +1,55 @@
+{
+    "General": {
+        "LogLevel": "Info",
+        "QuickModeDefault": false,
+        "OutputFormat": ["Json", "CsvReport"],
+        "MaxThreads": 4
+    },
+    "Collectors": {
+        "Enabled": [
+            "SystemInfo",
+            "AccountAudit",
+            "ProcessDetail",
+            "NetworkForensics",
+            "PersistenceAll",
+            "SecurityConfig",
+            "FileSystemTrace",
+            "EventLogs"
+        ],
+        "QuickModeSkip": [
+            "ProcessDetail:Modules",
+            "EventLogs:FullDetails"
+        ]
+    },
+    "Analyzers": {
+        "Enabled": [
+            "CompareWithBaseline",
+            "FindIOCs",
+            "InvokeYaraScan",
+            "MapMitreTechnique"
+        ],
+        "BaselinePath": ".\\Baseline",
+        "IOCRulesPath": ".\\Rules\\ioc_rules.csv",
+        "YaraRulesPath": ".\\Rules\\yara",
+        "EnableYara": false
+    },
+    "Exporters": {
+        "Json": {
+            "Compress": false,
+            "Indent": 2
+        },
+        "CsvReport": {
+            "IncludeAll": false,
+            "HighlightSuspicious": true
+        },
+        "HtmlTimeline": {
+            "Enabled": true,
+            "Theme": "dark"
+        }
+    },
+    "Performance": {
+        "MaxProcessesForModules": 50,
+        "MaxEventLogEntries": 500,
+        "MaxFileScanSizeMB": 10
+    }
+}

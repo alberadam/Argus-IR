@@ -1,0 +1,13 @@
+RuleName,Category,TargetField,PatternType,Pattern
+CryptoMiner_Command,Process,CommandLine,Regex,(?i)(xmrig|minerd|--donate-level)
+Suspicious_PowerShell,Process,CommandLine,Regex,(?i)(powershell.*-enc|powershell.*-w hidden)
+Known_Malicious_IP,Network_TCP,RemoteIP,Exact,198.51.100.25
+Suspicious_DNS_Query,DNS_Cache,Entry,Regex,(?i)(\.xyz$|\.top$|pwned\.com)
+Suspicious_Account_Guest,Account_User,Name,Exact,Guest
+Security_Event_Log_Cleared,EventLog,EventId,Exact,1102
+Suspicious_Temp_Script,FileTrace_SuspiciousTemp,Extension,Regex,(?i)(\.vbs$|\.cmd$|mimikatz|beacon)
+Suspicious_PS_Download,Process,CommandLine,Regex,(?i)(Invoke-WebRequest|iwr|Net\.WebClient|DownloadString)
+Ransomware_ShadowCopy_Delete,Process,CommandLine,Regex,(?i)(vssadmin.*delete shadows|wmic.*shadowcopy.*delete)
+Suspicious_Certutil_Download,Process,CommandLine,Regex,(?i)(certutil.*-urlcache.*-split)
+Suspicious_WMI_LateralMovement,Process,CommandLine,Regex,(?i)(wmic.*process call create|wmic.*\/node:)
+Suspicious_RDP_Tunneling,Process,CommandLine,Regex,(?i)(ngrok\.exe.*tcp.*3389|frpc\.exe)

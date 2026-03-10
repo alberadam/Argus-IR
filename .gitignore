@@ -1,0 +1,63 @@
+# 输出目录 - 这是最重要的！用户运行生成的扫描结果不应该被提交
+Output/
+Session_*/
+# 忽略文档目录（内部可能包含项目说明文档，但您不希望上传）
+Docs/
+
+# 忽略所有扫描输出结果（每次运行的 Session_* 目录）
+Output/
+Baseline/
+
+# 忽略特定的 yara64.exe 文件（保留 yara 规则文件）
+Rules/yara/yara64.exe
+# 日志和临时文件
+*.log
+*.tmp
+*.temp
+*.cache
+
+# PowerShell 相关
+*.ps1~          # 备份文件
+*.psm1~         # 模块备份
+*.psd1~         # 模块清单备份
+psake.cmd        # 如果使用 psake
+
+# 用户配置文件
+*.user
+*.user.*
+*.suo
+*.sln.docstates
+
+# 二进制文件 - 根据您的策略决定是否包含 yara.exe
+# 选项 A：如果想通过 Git LFS 管理，则取消下面这行的注释
+# yara.exe
+# 选项 B：如果想让用户自行下载，则保留下面这行的注释
+# *.exe
+
+# Windows 系统文件
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# 编辑器临时文件
+*.swp
+*.swo
+*~
+.DS_Store       # macOS 系统文件
+
+# 测试临时数据
+test/temp/
+tests/temp/
+
+# 文档生成目录（如果有）
+doc/_build/
+docs/_build/
+
+# 如果使用 VSCode
+.vscode/
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# 如果使用 PowerShell ISE
+*.ps1.ise.ps1
